@@ -1,0 +1,72 @@
+Forms – 
+A form in React is a component used to collect user input such as text, email, password, selections, and submit it for processing. React forms handle data using state and event handling, allowing validation, control, and dynamic updates of input values.
+
+Types of Forms in React
+1. Controlled Forms:A controlled form in React is a form in which the input values are controlled by React state. Every change in the input field updates the component’s state, and the state becomes the single source of truth.
+
+*Form data is controlled by React state.
+
+*Input values are updated using useState.
+
+*Provides better control and validation.
+
+Example:-
+
+import React, { useState } from "react";
+
+function ControlledForm() {
+  const [username, setUsername] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert("Username: " + username);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <label>Username:</label>
+      <input
+        type="text"
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+      />
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+export default ControlledForm;
+
+
+2. Uncontrolled Forms:An uncontrolled form in React is a form where the form data is handled by the DOM itself instead of React state. React accesses the input values using refs (useRef).
+
+*Form data is handled by the DOM itself.
+
+*Uses useRef to access input values.
+
+*Less code but less control.
+
+Example:-
+
+import React, { useRef } from "react";
+
+function UncontrolledForm() {
+  const inputRef = useRef(null);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert("Username: " + inputRef.current.value);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <label>Username:</label>
+      <input type="text" ref={inputRef} />
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+export default UncontrolledForm;
+
+
